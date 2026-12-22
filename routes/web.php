@@ -25,3 +25,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::get('/employees/{employee}/edit', [EmployeeController::class, 'edit']);
 Route::put('/employees/{employee}', [EmployeeController::class, 'update']);
 Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy']);
+
+Route::get('/forgot-password', [AuthController::class, 'showForgot']);
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink']);
+Route::get('/reset-password/{token}', [AuthController::class, 'showReset'])->name('password.reset');
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);

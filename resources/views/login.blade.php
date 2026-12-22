@@ -64,7 +64,9 @@
 
     <form class="card" method="POST" action="/login">
         @csrf
-
+        @if (session('status'))
+            <div style="background:#e6f4ea;padding:10px;border-radius:8px;margin-bottom:20px;">{{ session('status') }}</div>
+        @endif
         <div class="field">
             <label for="email">Email</label>
             <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="admin@example.com" required>
@@ -83,7 +85,7 @@
         <button type="submit" class="login">Log In</button>
     </form>
 
-    <a class="forgot" href="#">Forgot Password?</a>
+    <a class="forgot" href="/forgot-password">Forgot Password?</a>
 </div>
 
 <script>
