@@ -38,7 +38,14 @@
                 <td>{{ $employee->last_name }}, {{ $employee->first_name }}</td>
                 <td>{{ $employee->position }}</td>
                 <td>{{ $employee->employment_type }}</td>
-                <td>{{ $employee->accreditation_expiry ?? 'N/A' }}</td>
+                <td>
+                    {{ $employee->accreditation_expiry ?? 'N/A' }}
+                    @if ($employee->accreditation_status === 'expired')
+                    <strong style="color:#c00;">(Expired)</strong>
+                    @elseif ($employee->accreditation_status === 'expiring')
+                    <strong style="color:#d97706;">(Expiring soon)</strong>
+                    @endif
+                </td>
                 <td>{{ $employee->status }}</td>
                 <td>
                     <a href="/employees/{{ $employee->id }}/edit">Edit</a>
