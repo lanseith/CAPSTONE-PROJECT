@@ -8,6 +8,7 @@ use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DealController;
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\DocTaskController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -56,3 +57,8 @@ Route::middleware(['auth', 'role:admin,inhouse'])->group(function () {
 });
 
 Route::get('/audit-logs', [AuditLogController::class, 'index'])->middleware(['auth', 'role:admin']);
+
+Route::middleware(['auth', 'role:admin,documentation'])->group(function () {
+    Route::get('/doc-tasks', [DocTaskController::class, 'index']);
+    Route::patch('/doc-tasks/{docTask}', [DocTaskController::class, 'update']);
+});

@@ -35,8 +35,12 @@ class DealController extends Controller
         ]);
 
         $deal = Deal::create($data);
+        foreach (array_keys(\App\Models\DocTask::TYPES) as $type) {
+        $deal->docTasks()->create(['type' => $type]);
+        }
+        
         AuditLog::record('created', 'Deal', $deal->id, 'Added deal: ' . $deal->property_description);
-
+    
         return redirect('/deals')->with('success', 'Deal added.');
     }
 

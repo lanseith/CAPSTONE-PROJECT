@@ -25,4 +25,10 @@ class Deal extends Model
     {
         return $this->belongsTo(Employee::class);
     }
+
+    public function docTasks()
+    {
+        return $this->hasMany(DocTask::class);
+    }
+    
 }
