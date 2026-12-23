@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Document;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Models\AuditLog;
 
 class DocumentController extends Controller
 {
@@ -29,7 +30,7 @@ class DocumentController extends Controller
 
         $file = $request->file('file');
 
-        Document::create([
+        $document = Document::create([
             'title' => $data['title'],
             'type' => $data['type'],
             'file_path' => $file->store('documents', 'local'),
@@ -37,16 +38,21 @@ class DocumentController extends Controller
             'uploaded_by' => auth()->id(),
         ]);
 
+        AuditLog::record('uploaded', 'Document', $document->id, 'Uploaded ' . $document->title);
+
         return redirect('/documents')->with('success', 'Document uploaded.');
     }
 
     public function download(Document $document)
     {
+        AuditLog::record('downloaded', 'Document', $document->id, 'Downloaded ' . $document->title);
+
         return Storage::disk('local')->download($document->file_path, $document->original_name);
     }
 
     public function destroy(Document $document)
     {
+        AuditLog::record('deleted', 'Document', $document->id, 'Deleted ' . $document->title);
         Storage::disk('local')->delete($document->file_path);
         $document->delete();
 

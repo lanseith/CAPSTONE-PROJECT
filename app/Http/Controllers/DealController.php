@@ -6,6 +6,7 @@ use App\Models\Client;
 use App\Models\Deal;
 use App\Models\Employee;
 use Illuminate\Http\Request;
+use App\Models\AuditLog;
 
 class DealController extends Controller
 {
@@ -33,7 +34,8 @@ class DealController extends Controller
             'stage' => ['required', 'in:' . implode(',', array_keys(Deal::STAGES))],
         ]);
 
-        Deal::create($data);
+        $deal = Deal::create($data);
+        AuditLog::record('created', 'Deal', $deal->id, 'Added deal: ' . $deal->property_description);
 
         return redirect('/deals')->with('success', 'Deal added.');
     }
@@ -48,6 +50,8 @@ class DealController extends Controller
             'stage' => $data['stage'],
             'closed_at' => $data['stage'] === 'closed' ? now()->toDateString() : null,
         ]);
+        
+        AuditLog::record('stage changed', 'Deal', $deal->id, 'Stage set to ' . $deal->stage);
 
         return back()->with('success', 'Stage updated.');
     }
