@@ -7,6 +7,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DealController;
+use App\Http\Controllers\AuditLogController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -53,3 +54,5 @@ Route::middleware(['auth', 'role:admin,inhouse'])->group(function () {
     Route::post('/deals', [DealController::class, 'store']);
     Route::patch('/deals/{deal}/stage', [DealController::class, 'updateStage']);
 });
+
+Route::get('/audit-logs', [AuditLogController::class, 'index'])->middleware(['auth', 'role:admin']);
