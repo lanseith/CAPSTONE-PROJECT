@@ -11,6 +11,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Audit Log</h1>
     <p>Showing the latest 100 entries.</p>
 

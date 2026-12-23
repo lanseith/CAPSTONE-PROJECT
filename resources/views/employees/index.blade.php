@@ -14,6 +14,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Employees</h1>
 
     @if (session('success'))

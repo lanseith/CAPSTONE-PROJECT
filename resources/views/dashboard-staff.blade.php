@@ -12,6 +12,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Welcome, {{ $user->name }}</h1>
 
     <form method="POST" action="/logout">

@@ -13,6 +13,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Upload Document</h1>
 
     <form method="POST" action="/documents" enctype="multipart/form-data">

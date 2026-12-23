@@ -13,6 +13,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Edit Employee</h1>
 
     <form method="POST" action="/employees/{{ $employee->id }}">

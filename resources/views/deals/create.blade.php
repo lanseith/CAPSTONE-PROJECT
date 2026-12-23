@@ -13,6 +13,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Add Deal</h1>
 
     <form method="POST" action="/deals">

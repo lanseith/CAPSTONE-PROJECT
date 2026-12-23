@@ -13,6 +13,7 @@
     </style>
 </head>
 <body>
+    @include('partials.nav')
     <h1>Deal Pipeline</h1>
 
     @if (session('success'))

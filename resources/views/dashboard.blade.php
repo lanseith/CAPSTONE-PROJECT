@@ -17,13 +17,9 @@
     </style>
 </head>
 <body>
-    <h1>Welcome, {{ auth()->user()->name }}</h1>
+    @include('partials.nav')
 
-    <a href="/employees">Employees</a>
-    <form method="POST" action="/logout" style="display:inline">
-        @csrf
-        <button type="submit">Log out</button>
-    </form>
+    <h1>Welcome, {{ auth()->user()->name }}</h1>
 
     <div class="cards">
         <div class="card"><div class="num">{{ $stats['total'] }}</div>Total employees</div>
