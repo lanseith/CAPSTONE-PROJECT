@@ -6,8 +6,16 @@ use App\Models\Employee;
 
 class DashboardController extends Controller
 {
-    public function index()
+        public function index()
     {
+        $user = auth()->user();
+
+        if ($user->role !== 'admin') {
+            $employee = Employee::where('user_id', $user->id)->first();
+
+            return view('dashboard-staff', compact('user', 'employee'));
+        }
+
         $employees = Employee::all();
 
         $stats = [

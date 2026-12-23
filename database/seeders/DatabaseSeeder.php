@@ -21,5 +21,13 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@example.com'],
             ['name' => 'Test Admin', 'password' => 'password123', 'role' => 'admin']
         );
+
+        $freelancer = User::updateOrCreate(
+            ['email' => 'freelancer@example.com'],
+            ['name' => 'Test Freelancer', 'password' => 'password123', 'role' => 'freelance']
+        );
+
+        \App\Models\Employee::where('employee_no', 'EMP-002')
+        ->update(['user_id' => $freelancer->id]);
     }
 }
