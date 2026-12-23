@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\EmployeeController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DealController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -37,4 +39,17 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/documents', [DocumentController::class, 'store']);
     Route::get('/documents/{document}/download', [DocumentController::class, 'download']);
     Route::delete('/documents/{document}', [DocumentController::class, 'destroy']);
+});
+
+Route::middleware(['auth', 'role:admin,inhouse'])->group(function () {
+    Route::get('/clients', [ClientController::class, 'index']);
+    Route::get('/clients/create', [ClientController::class, 'create']);
+    Route::post('/clients', [ClientController::class, 'store']);
+});
+
+Route::middleware(['auth', 'role:admin,inhouse'])->group(function () {
+    Route::get('/deals', [DealController::class, 'index']);
+    Route::get('/deals/create', [DealController::class, 'create']);
+    Route::post('/deals', [DealController::class, 'store']);
+    Route::patch('/deals/{deal}/stage', [DealController::class, 'updateStage']);
 });
